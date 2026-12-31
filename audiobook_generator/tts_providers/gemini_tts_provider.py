@@ -52,10 +52,10 @@ MODELS = (
 MAX_RETRIES = 5
 MAX_DEPTH = 5
 CHUNK_TIMEOUT = 300
-VOICES = """Zephyr Puck Charon Kore Fenrir Leda Orus Aoede Callirrhoe Autonoe
-Enceladus Iapetus Umbriel Algieba Despina Erinome Algenib Rasalgethi Laomedeia
-Achernar Alnilam Schedar Gacrux Pulcherrima Achird Zubenelgenubi Vindemiatrix
-Sadachbia Sadaltager Sulafat""".split()
+VOICES = """Riko Achird Enzo Sami Zali Zubenelgenubi Zephyr Puck Charon Kore Fenrir
+Leda Orus Aoede Callirrhoe Autonoe Enceladus Iapetus Umbriel Algieba Despina
+Erinome Algenib Rasalgethi Laomedeia Achernar Alnilam Schedar Gacrux Pulcherrima
+Vindemiatrix Sadachbia Sadaltager Sulafat""".split()
 
 
 def get_gemini_supported_models() -> list[str]:
