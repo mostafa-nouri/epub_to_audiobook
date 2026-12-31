@@ -72,7 +72,7 @@ def get_gemini_supported_output_formats():
 
 def chunk_budget(language, instructions):
     limit = 300 if (language or "").lower().startswith(("zh", "ja", "ko")) else 8000
-    return limit - len(instructions or "
+    return limit - len(instructions or ""
 
 
 class _MissingGeminiAudio(NoAudioError, ValueError):
