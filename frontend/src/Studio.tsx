@@ -221,12 +221,12 @@ function Editor({
     setParse(fresh.parse);
     setOutput(fresh.output);
     setWorkers(1);
-    setFolder("audiobook_output");
+    setFolder("");
     show(false);
     remount((n) => n + 1);
   }
   const [submitting, setSubmitting] = useState(false);
-  const [folder, setFolder] = useState("audiobook_output");
+  const [folder, setFolder] = useState("");
   const [manual, select] = useState<{
     indices: number[];
     range: string;
