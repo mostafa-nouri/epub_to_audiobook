@@ -57,10 +57,14 @@ export function restore(providers: Provider[], reset = false) {
   }
   const match = providers.find((p) => p.available && p.id === prefs.tts?.id);
   const provider = match ??
-    providers.find((p) => p.available && p.id === "edge") ??
+    providers.find((p) => p.available && p.id === "gemini") ??
     providers.find((p) => p.available) ??
     providers[0];
   const values = defaults(provider);
+  if (!match && provider.id === "gemini") {
+    values.language = "fa-IR";
+    values.instructions = "با صدای گرم و شمرده یک راوی حرفه‌ای کتاب صوتی فارسی بخوان. لحن را متناسب با متن تغییر بده، کسره‌های اضافه را درست تلفظ کن و بین پاراگراف‌ها مکث طبیعی داشته باش.";
+  }
   if (match && prefs.tts?.options) {
     const valid: Options = {};
     for (const f of provider.options_schema.fields) {
