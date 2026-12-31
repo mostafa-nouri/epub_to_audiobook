@@ -6,13 +6,13 @@ import { Check } from "./shared";
 export const initialParse: ParseOptions = {
   title_mode: "auto",
   newline_mode: "double",
-  footnote_mode: "keep",
+  footnote_mode: "remove",
   max_chapter_chars: null,
-  caption_mode: "keep",
+  caption_mode: "remove",
   zh_convert: "none",
-  remove_endnotes: false,
-  remove_reference_numbers: false,
-  remove_urls: false,
+  remove_endnotes: true,
+  remove_reference_numbers: true,
+  remove_urls: true,
   search_and_replace_text: "",
 };
 export const initialOutput: OutputOptions = {
