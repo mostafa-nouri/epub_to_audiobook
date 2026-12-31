@@ -71,8 +71,8 @@ def get_gemini_supported_output_formats():
 
 
 def chunk_budget(language, instructions):
-    limit = 300 if (language or "").lower().startswith(("zh", "ja", "ko")) else 1000
-    return limit - len(instructions or "")
+    limit = 300 if (language or "").lower().startswith(("zh", "ja", "ko")) else 8000
+    return limit - len(instructions or "
 
 
 class _MissingGeminiAudio(NoAudioError, ValueError):
@@ -330,6 +330,9 @@ class GeminiTTSProvider(BaseTTSProvider):
                 for i, chunk in enumerate(chunks, 1):
                     progress.info("Gemini chunk=%d/%d chars=%d", i, len(chunks), len(chunk))
                     self._synthesize(chunk, chapter, time.monotonic() + CHUNK_TIMEOUT)
+                    if i < len(chunks):
+                        if self.cancel.wait(21):
+                            raise InterruptedError("Conversion cancelled")
             audio_io.check_cancelled(self.cancel)
             with audio_io.stage_atomic_output(output_file) as staged:
                 audio_io.export_pcm_file_to_audio(str(pcm), str(staged), self.config.output_format,
